@@ -60,7 +60,7 @@ function EnvMap({ data, currentCity }) {
   );
 
   return (
-    <MapContainer center={[lat, lon]} zoom={10} style={{ height: '350px', width: '100%' }}>
+    <MapContainer center={[lat, lon]} zoom={10} style={{ height: '550px', width: '100%' }}>
       <RecenterMap lat={lat} lon={lon} />
       <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
       {renderLayersControl()}

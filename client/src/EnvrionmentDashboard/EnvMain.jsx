@@ -124,7 +124,7 @@ function EnvMain({ currentCity, currentDataType, weatherData, loading, error }) 
             <>
               {/* Map */}
               <Grid item xs={12} md={8}>
-                <Card sx={{ height: 400, mb: 3 }}>
+                <Card sx={{ height: 615, mb: 3 }}>
                   <CardContent>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
                       <Typography variant="h6">Interactive Map</Typography>

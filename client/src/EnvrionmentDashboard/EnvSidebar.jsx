@@ -137,7 +137,7 @@ function EnvSideBar({
                   AQI {isAqiLoading ? '...' : finalAqiValue ?? '--'}
                 </Typography>
 
-                <Button color='primary' variant='contained'  onClick={(()=> navigate('/dashboard'))} sx={{margin:"10px 50px"   , width:"50%"}}>AQI Dashboard</Button>
+                <Button color='primary' variant='contained'  onClick={(()=> navigate('/dashboard'))} sx={{padding:"10px 20px" , margin:"15px 30px" }}>AQI Dashboard</Button>
               </CardContent>
             </Card>
           </Box>
