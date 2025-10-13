@@ -46,11 +46,12 @@ def main(input_data, model):
 
 if __name__ == "__main__":
     try:
+        
         # Load trained LSTM model
-        model_path = "AQMS/python/scripts/config/prediction.h5"
+        model_path = "F:\Mini_Project\air-pollution-maps\AQMS\server\config\prediction.h5"
         model = load_model(model_path)
         input_data = json.loads(sys.stdin.read())
-
+        print(input_data,"input_data")
         predicted_air_quality = main(input_data, model)
         
         # Print the prediction result only

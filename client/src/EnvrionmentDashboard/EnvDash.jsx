@@ -140,6 +140,7 @@ function EnvDash() {
           currentDataType={currentDataType}
           currentWeatherData={currentWeatherData}
           favorites={favorites}
+          
           recentSearches={recentSearches}
           onCitySelect={setCurrentCity}
           onDataTypeSelect={setCurrentDataType}

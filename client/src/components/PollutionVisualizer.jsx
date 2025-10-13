@@ -1,41 +1,48 @@
-import React, { useEffect, useState } from "react"
-import { Box, Typography, Paper } from "@mui/material"
-import { motion, AnimatePresence } from "framer-motion"
+import React, { useEffect, useState } from "react";
+import { Box, Typography } from "@mui/material";
+import { motion, AnimatePresence } from "framer-motion";
 
-export default function PollutionVisualizer({ data }) {
-  const [aqiLevel, setAqiLevel] = useState(50) // Default to 50 for "Good"
+export default function PollutionVisualizer({ aqi }) {
+  const [aqiLevel, setAqiLevel] = useState(50); // Default "Good"
 
   useEffect(() => {
-    if (data && data.AQI && data.AQI.length > 0) {
-      const latestAQI = data.AQI[data.AQI.length - 1].value
-      setAqiLevel(latestAQI)
+    if (aqi !== undefined) {
+      // Normalize AQI if needed, or use as-is
+      setAqiLevel(aqi);
     }
-  }, [data])
+  }, [aqi]);
+    const normalizeAQI = (aqi) => (aqi / 5) * 500;
 
   const getAQIColor = (aqi) => {
-    if (aqi <= 50) return ["#00e400", "#00b400"]
-    if (aqi <= 100) return ["#ffff00", "#d4d400"]
-    if (aqi <= 150) return ["#ff7e00", "#d66700"]
-    if (aqi <= 200) return ["#ff0000", "#d60000"]
-    if (aqi <= 300) return ["#8f3f97", "#6f2f77"]
-    return ["#7e0023", "#5e0013"]
-  }
+    const nAQI  = normalizeAQI(aqi);
+    if (nAQI <= 50) return ["#00e400", "#00b400"];
+    if (nAQI <= 100) return ["#ffff00", "#d4d400"];
+    if (nAQI <= 150) return ["#ff7e00", "#d66700"];
+    if (nAQI <= 200) return ["#ff0000", "#d60000"];
+    if (nAQI <= 300) return ["#8f3f97", "#6f2f77"];
+    return ["#7e0023", "#5e0013"];
+  };
 
   const getAQIStatus = (aqi) => {
-    if (aqi <= 50) return "Good"
-    if (aqi <= 100) return "Moderate"
-    if (aqi <= 150) return "Unhealthy for Sensitive Groups"
-    if (aqi <= 200) return "Unhealthy"
-    if (aqi <= 300) return "Very Unhealthy"
-    return "Hazardous"
-  }
+    const nAQI  = normalizeAQI(aqi);
+    if (nAQI <= 50) return "Good";
+    if (nAQI <= 100) return "Moderate";
+    if (nAQI <= 150) return "Unhealthy for Sensitive Groups";
+    if (nAQI <= 200) return "Unhealthy";
+    if (nAQI <= 300) return "Very Unhealthy";
+    return "Hazardous";
+  };
 
-  const [baseColor, glowColor] = getAQIColor(aqiLevel)
+  const [baseColor, glowColor] = getAQIColor(aqiLevel);
 
   return (
     <Box sx={{ height: "100%", position: "relative" }}>
-      <Typography variant="h6" gutterBottom sx={{ color: "#fff", mb: 4, textAlign: "center" }}>
-        Real-time Air Quality
+      <Typography
+        variant="h6"
+        gutterBottom
+        sx={{ color: "#fff", mb: 4, textAlign: "center" }}
+      >
+        Current Air Quality
       </Typography>
 
       <Box
@@ -48,21 +55,14 @@ export default function PollutionVisualizer({ data }) {
           position: "relative",
         }}
       >
-        {/* Background pulse effect */}
+        {/* Background glow */}
         <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.1, 0.3],
-          }}
-          transition={{
-            duration: 3,
-            ease: "easeInOut",
-            repeat: Number.POSITIVE_INFINITY,
-          }}
+          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.1, 0.3] }}
+          transition={{ duration: 3, ease: "easeInOut", repeat: Infinity }}
           style={{
             position: "absolute",
-            width: "200px",
-            height: "200px",
+            width: "220px",
+            height: "220px",
             borderRadius: "50%",
             background: `radial-gradient(circle, ${glowColor} 0%, rgba(0,0,0,0) 70%)`,
           }}
@@ -70,14 +70,8 @@ export default function PollutionVisualizer({ data }) {
 
         {/* Main orb */}
         <motion.div
-          animate={{
-            scale: [1, 1.1, 1],
-          }}
-          transition={{
-            duration: 2,
-            ease: "easeInOut",
-            repeat: Number.POSITIVE_INFINITY,
-          }}
+          animate={{ scale: [1, 1.1, 1] }}
+          transition={{ duration: 2, ease: "easeInOut", repeat: Infinity }}
           style={{
             width: "100px",
             height: "100px",
@@ -94,22 +88,17 @@ export default function PollutionVisualizer({ data }) {
           {[...Array(6)].map((_, i) => (
             <motion.div
               key={i}
-              initial={{
-                opacity: 0,
-                scale: 0,
-                x: 0,
-                y: 0,
-              }}
+              initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
               animate={{
                 opacity: [0, 1, 0],
                 scale: [0, 1, 0],
-                x: Math.sin(i * 60) * 50,
-                y: Math.cos(i * 60) * 50,
+                x: Math.sin((i * 60 * Math.PI) / 180) * 50,
+                y: Math.cos((i * 60 * Math.PI) / 180) * 50,
               }}
               transition={{
                 duration: 3,
                 delay: i * 0.2,
-                repeat: Number.POSITIVE_INFINITY,
+                repeat: Infinity,
                 repeatDelay: 1,
               }}
               style={{
@@ -118,50 +107,28 @@ export default function PollutionVisualizer({ data }) {
                 height: "8px",
                 borderRadius: "50%",
                 background: baseColor,
-                filter: `blur(2px)`,
+                filter: "blur(2px)",
               }}
             />
           ))}
         </AnimatePresence>
 
-        {/* AQI Information */}
-        <Box
-          sx={{
-            mt: 4,
-            textAlign: "center",
-          }}
-        >
+        {/* AQI Info */}
+        <Box sx={{ mt: 4, textAlign: "center" }}>
           <Typography
             variant="h2"
-            sx={{
-              color: baseColor,
-              textShadow: `0 0 10px ${glowColor}`,
-              fontWeight: "bold",
-            }}
+            sx={{ color: baseColor, textShadow: `0 0 10px ${glowColor}`, fontWeight: "bold" }}
           >
-            {aqiLevel}
+            {aqiLevel.toFixed(2)}
           </Typography>
-          <Typography
-            variant="h6"
-            sx={{
-              color: baseColor,
-              mt: 1,
-            }}
-          >
+          <Typography variant="h6" sx={{ color: baseColor, mt: 1 }}>
             {getAQIStatus(aqiLevel)}
           </Typography>
-          <Typography
-            variant="body2"
-            sx={{
-              color: "#fff",
-              opacity: 0.8,
-              mt: 2,
-            }}
-          >
+          <Typography variant="body2" sx={{ color: "#fff", opacity: 0.8, mt: 2 }}>
             Current AQI Level
           </Typography>
         </Box>
       </Box>
     </Box>
-  )
+  );
 }

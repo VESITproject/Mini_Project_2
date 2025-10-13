@@ -43,6 +43,12 @@ export const getUnixRange = (durationInDays) => {
 };
 
 export const processPredictionOutput = (output) => {
+  // Ensure output is an array
+  if (!Array.isArray(output)) {
+    console.error("Invalid prediction output:", output);
+    return []; // return empty array instead of crashing
+  }
+
   const headers = ['CO', 'NO', 'NO2', 'O3', 'SO2', 'PM2_5', 'PM10', 'NH3', 'AQI'];
 
   // Generate dates from today + 1 to today + 7
@@ -50,18 +56,16 @@ export const processPredictionOutput = (output) => {
   const dateRange = [];
   for (let i = 1; i <= 7; i++) {
     const nextDate = new Date(today);
-    nextDate.setDate(today.getDate() + i);  // Adding i days to today
-    dateRange.push(nextDate.toISOString().split('T')[0]);  // Store date in YYYY-MM-DD format
+    nextDate.setDate(today.getDate() + i);
+    dateRange.push(nextDate.toISOString().split('T')[0]); // YYYY-MM-DD
   }
 
   return output.map((row, index) => {
-    let rowData = {};
+    const rowData = {};
     headers.forEach((header, headerIndex) => {
-      rowData[header] = row[headerIndex];
+      rowData[header] = Array.isArray(row) ? row[headerIndex] : null;
     });
-
-    rowData["date"] = dateRange[index] || ""; // Assigning dates from the dateRange array
-    
+    rowData["date"] = dateRange[index] || "";
     return rowData;
   });
 };

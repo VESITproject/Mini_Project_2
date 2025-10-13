@@ -112,8 +112,8 @@ function EnvMain({ currentCity, currentDataType, weatherData, loading, error }) 
 
       {todaysPollutionData && todaysPollutionData.AQI > 3 && (
         <Box sx={{ bgcolor: 'warning.light', p: 1 }}>
-          <Typography variant="body2" color="warning.contrastText" align="center">
-            ⚠️ Air Quality Alert: Current AQI is {todaysPollutionData.AQI} - Consider limiting outdoor activities
+          <Typography variant="body2" color="warning.contrastText" fontWeight="bol" align="center">
+             Air Quality Alert: Current AQI is {todaysPollutionData.AQI.toFixed(2)} - Consider limiting outdoor activities
           </Typography>
         </Box>
       )}
